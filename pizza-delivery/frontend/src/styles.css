@@ -1,0 +1,364 @@
+/* ============================================================
+   FORNO — Pizza Delivery design system
+   Concept: a wood-fired pizzeria at night. Charcoal oven surfaces,
+   an ember-orange glow, flour-dust cream for contrast.
+   ============================================================ */
+
+:root {
+  /* Color */
+  --charcoal:      #1F1B16;
+  --charcoal-2:     #2A241D;
+  --char-brown:     #3A2A1D;
+  --crust-cream:    #F5EBDD;
+  --crust-cream-dim: #C9BCA8;
+  --ember:          #E8562E;
+  --ember-dim:      #B8431F;
+  --basil:          #5B8C51;
+  --basil-dim:      #3E6136;
+  --danger:         #D64545;
+  --mozzarella:     #FFFDF8;
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.35);
+  --shadow-2: 0 8px 24px rgba(0,0,0,0.35);
+  --border-hairline: 1px solid rgba(245, 235, 221, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--charcoal);
+  color: var(--crust-cream);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle ember-glow ambient background, no animation - just atmosphere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(232,86,46,0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 20%, rgba(91,140,81,0.06), transparent 60%);
+  pointer-events: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+  color: var(--mozzarella);
+}
+h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.2rem; font-weight: 500; color: var(--crust-cream); }
+
+p { margin: 0 0 1em; color: var(--crust-cream-dim); }
+
+a {
+  color: var(--ember);
+  text-decoration: none;
+  font-weight: 500;
+}
+a:hover { text-decoration: underline; }
+
+/* Focus visibility - accessibility floor */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout shells ---------- */
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+.page--wide { max-width: 920px; }
+
+.card {
+  background: var(--charcoal-2);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-1);
+}
+
+/* ---------- Forms ---------- */
+form { display: flex; flex-direction: column; gap: 0.9rem; }
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--crust-cream-dim);
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"], input[type="email"], input[type="password"],
+input[type="number"], select {
+  width: 100%;
+  background: var(--charcoal);
+  border: 1px solid rgba(245,235,221,0.18);
+  color: var(--mozzarella);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.15s ease;
+}
+input::placeholder { color: rgba(245,235,221,0.35); }
+input:focus, select:focus { border-color: var(--ember); }
+
+/* ---------- Buttons ---------- */
+button, .btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+  background: var(--ember);
+  color: var(--mozzarella);
+}
+button:hover, .btn:hover { background: var(--ember-dim); }
+button:active, .btn:active { transform: translateY(1px); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(245,235,221,0.3);
+  color: var(--crust-cream);
+}
+.btn-outline:hover { background: rgba(245,235,221,0.06); border-color: var(--crust-cream); }
+
+.btn-basil { background: var(--basil); }
+.btn-basil:hover { background: var(--basil-dim); }
+
+.btn-block { width: 100%; }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+
+/* ---------- Feedback text ---------- */
+.msg-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+  background: rgba(214,69,69,0.1);
+  border: 1px solid rgba(214,69,69,0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+}
+.msg-success {
+  color: var(--basil);
+  font-size: 0.9rem;
+  background: rgba(91,140,81,0.1);
+  border: 1px solid rgba(91,140,81,0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.9rem;
+}
+
+/* ---------- Navbar ---------- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.1rem 1.5rem;
+  border-bottom: var(--border-hairline);
+  background: rgba(31,27,22,0.85);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--mozzarella) !important;
+  text-decoration: none !important;
+}
+.nav-link {
+  color: var(--crust-cream-dim);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+.nav-link:hover { color: var(--mozzarella); text-decoration: none; }
+.nav-spacer { margin-left: auto; }
+.nav-user {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--crust-cream-dim);
+}
+
+/* ---------- Price / mono data ---------- */
+.price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--mozzarella);
+}
+.mono { font-family: var(--font-mono); }
+
+/* ---------- Radio / checkbox option list (pizza builder) ---------- */
+.option-list { display: flex; flex-direction: column; gap: 0.6rem; margin: 1.25rem 0 1.75rem; }
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(245,235,221,0.12);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  font-size: 0.98rem;
+}
+.option-row:hover { border-color: rgba(232,86,46,0.4); background: rgba(232,86,46,0.05); }
+.option-row.selected {
+  border-color: var(--ember);
+  background: rgba(232,86,46,0.1);
+}
+.option-row input { accent-color: var(--ember); width: 1.05rem; height: 1.05rem; margin: 0; }
+
+/* ---------- Signature element: pizza-slice step progress ---------- */
+.slice-progress {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+.slice-progress svg { flex-shrink: 0; }
+.slice-progress-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--crust-cream-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.slice-progress-step {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--mozzarella);
+  font-weight: 600;
+}
+
+/* ---------- Cards for order/status lists ---------- */
+.order-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.3rem;
+  border: var(--border-hairline);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+  background: var(--charcoal-2);
+}
+.order-card-detail p { margin: 0; }
+.order-card-title { font-weight: 600; color: var(--mozzarella); margin-bottom: 0.2rem; }
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.status-received  { background: rgba(232,86,46,0.15); color: var(--ember); }
+.status-kitchen    { background: rgba(232,86,46,0.15); color: var(--ember); }
+.status-delivery   { background: rgba(91,140,81,0.15); color: var(--basil); }
+.status-delivered  { background: rgba(91,140,81,0.2); color: var(--basil); }
+.pay-paid    { color: var(--basil); }
+.pay-pending { color: var(--crust-cream-dim); }
+.pay-failed  { color: var(--danger); }
+
+/* ---------- Tables (admin) ---------- */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: var(--border-hairline); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crust-cream-dim);
+  background: var(--charcoal-2);
+  padding: 0.8rem 1rem;
+  border-bottom: var(--border-hairline);
+}
+td { padding: 0.8rem 1rem; border-bottom: var(--border-hairline); color: var(--crust-cream); }
+tr:last-child td { border-bottom: none; }
+.stock-low { background: rgba(214,69,69,0.08); }
+.stock-input {
+  width: 80px;
+  padding: 0.4rem 0.6rem;
+  font-family: var(--font-mono);
+}
+
+/* ---------- Home hero ---------- */
+.hero {
+  text-align: center;
+  padding: 4.5rem 1.5rem 2rem;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 0.9rem;
+}
+.hero h1 { margin-bottom: 0.6rem; }
+.hero-sub { font-size: 1.05rem; margin-bottom: 2rem; }
+.hero-admin-link { margin-top: 2.5rem; font-size: 0.9rem; }
+
+/* ---------- Section headers ---------- */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: var(--border-hairline);
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  border: 1px dashed rgba(245,235,221,0.2);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  color: var(--crust-cream-dim);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .page { padding: 2rem 1.1rem 4rem; }
+  .card { padding: 1.4rem; }
+  .nav { flex-wrap: wrap; gap: 1rem; }
+  .order-card { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
